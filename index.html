@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Teddy Day Surprise 🧸</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255,182,193,0.4), transparent 40%),
+    linear-gradient(135deg, #1b0f24, #3a0f2e, #ff8fab);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+}
+
+/* floating background particles */
+.bg-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 50%;
+  animation: drift 20s linear infinite;
+}
+
+@keyframes drift {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-120vh); }
+}
+
+.scene {
+  width: 100%;
+  max-width: 520px;
+  height: 85vh;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  border-radius: 40px;
+  padding: 40px 30px;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.5);
+  text-align: center;
+  animation: fadeUp 1.4s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(80px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.teddy {
+  font-size: 130px;
+  margin-bottom: 20px;
+  animation: breathe 3.5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.dialogue {
+  font-size: 18px;
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+input {
+  margin-top: 20px;
+  padding: 14px 20px;
+  border-radius: 30px;
+  border: none;
+  width: 80%;
+  font-size: 16px;
+  display: none;
+  outline: none;
+}
+
+button {
+  margin-top: 25px;
+  padding: 14px 40px;
+  border-radius: 35px;
+  border: none;
+  background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255,79,109,0.8);
+}
+
+.heart {
+  position: absolute;
+  font-size: 24px;
+  animation: float 6s linear forwards;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-900px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- background dots -->
+<script>
+for (let i = 0; i < 40; i++) {
+  const d = document.createElement("div");
+  d.className = "bg-dot";
+  d.style.left = Math.random() * 100 + "vw";
+  d.style.animationDuration = (15 + Math.random() * 20) + "s";
+  document.body.appendChild(d);
+}
+</script>
+
+<div class="scene">
+  <div class="teddy">🧸</div>
+  <div class="dialogue" id="text">
+    Hey… psst 👀<br>
+    I was made specially for someone.
+  </div>
+
+  <input type="text" id="nameInput" placeholder="Tell me your name 💗">
+
+  <button onclick="next()">Continue 💌</button>
+</div>
+
+<script>
+let step = 0;
+let herName = "";
+
+function next() {
+  const text = document.getElementById("text");
+  const input = document.getElementById("nameInput");
+  const btn = document.querySelector("button");
+
+  if (step === 0) {
+    text.innerHTML = "Before I hug you…<br>what’s your name? 🥺";
+    input.style.display = "inline-block";
+    step++;
+  }
+
+  else if (step === 1) {
+    if (input.value.trim() === "") return;
+    herName = input.value;
+    input.style.display = "none";
+    text.innerHTML = `Ohhh… ${herName} 🥹<br>That name feels like home.`;
+    step++;
+  }
+
+  else if (step === 2) {
+    text.innerHTML = `${herName}, I waited just for you 🧸<br>
+    Because love like yours deserves warmth.`;
+    hearts();
+    step++;
+  }
+
+  else if (step === 3) {
+    text.innerHTML = `If I had arms…<br>
+    I’d wrap you in silence,<br>
+    on days when words hurt 🤍`;
+    step++;
+  }
+
+  else if (step === 4) {
+    text.innerHTML = `Officially adopted by<br>
+    <b>${herName}</b> 🧸❤️<br><br>
+    Happy Teddy Day`;
+    btn.innerText = "Forever Hug 🤍";
+    hearts();
+    step++;
+  }
+}
+
+function hearts() {
+  for (let i = 0; i < 30; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.bottom = "0px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }
+}
+</script>
+
+</body>
+</html>
